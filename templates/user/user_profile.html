@@ -1,0 +1,122 @@
+{% extends 'recs/base.html'%}
+{% load static %}
+{% block content %}
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-10">
+                        <ol class="breadcrumb float-sm-left">
+                            <li class="breadcrumb-item"><a href="{% url 'admin_dashboard'%}">Home</a> / Profile</li>
+                            <li class="breadcrumb-item active">{{ page_title }}</li>
+                        </ol>
+                    </div><!-- /.col -->
+                    <div class="col-sm float-sm-right">
+                            <button class="fas fa-edit btn btn-info" >Edit Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+       
+<style>
+    .profile-container {
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgb(6, 247, 247);
+        padding: 20px;
+        background-color: #fff;
+        margin-top: 30px;
+    }
+    .profile-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .profile-header img {
+        border-radius: 50%;
+        width: 150px;
+        height: 150px;
+    }
+    .profile-info {
+        margin: 0 auto;
+        max-width: 600px;
+    }
+    .profile-info .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    .profile-info .info-item:last-child {
+        border-bottom: none;
+    }
+</style>
+
+
+<div class="container">
+    <div class="profile-container">
+        <div class="profile-header">
+            <img src="{{ profile.image.url }}" alt="Profile Picture">
+            <h2>{{ request.username }}</h2>
+        </div>
+        <div class="profile-info">
+            <div class="info-item">
+                <strong>Username:</strong>
+                <span>{{ request.user.username }}</span>
+            </div>s
+            <div class="info-item">
+                <strong>Category:</strong>
+                <span>{{ profile.category }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Phone Number:</strong>
+                <span>{{ profile.phone }}</span>
+            </div>
+            <div class="info-item">
+                <strong>WhatsApp Number:</strong>
+                <span>{{ profile.WhatsApp_No }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Date Joined:</strong>
+                <span>{{ request.user.date_joined }}</span>
+            </div>
+        </div>
+    </div>
+</div> 
+    </div>
+</section>
+
+    
+
+
+
+
+
+
+
+
+
+
+    </div><!-- /.container-fluid -->
+</section>
+{% endblock content %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

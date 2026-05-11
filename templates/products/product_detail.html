@@ -1,0 +1,432 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.item_name }} - AgroMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #f68b1e;
+            --dark-orange: #e07410;
+            --light-orange: #fff4e6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding-top: 70px;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .btn-cart-nav {
+            background: white;
+            color: var(--primary-orange);
+            border-radius: 25px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 600;
+        }
+
+        .product-detail-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-image-main {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f5f5f5;
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 12px;
+            font-size: 6rem;
+            color: #ccc;
+        }
+
+        .discount-badge-large {
+            background: #dc3545;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .seller-info {
+            background: var(--light-orange);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .selling-price {
+            font-size: 2rem;
+            color: var(--primary-orange);
+            font-weight: bold;
+        }
+
+        .marked-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 1rem;
+        }
+
+        .variant-selector {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .variant-selector:hover {
+            border-color: var(--primary-orange);
+            box-shadow: 0 3px 10px rgba(246, 139, 30, 0.2);
+        }
+
+        .variant-selector.active {
+            border-color: var(--primary-orange);
+            background: var(--light-orange);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-orange);
+            background: white;
+            color: var(--primary-orange);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        .quantity-display {
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(246, 139, 30, 0.3);
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(246, 139, 30, 0.4);
+        }
+
+        .btn-add-cart:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .description-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .stock-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stock-in {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stock-out {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ home_url|default:'/' }}"><i class="fas fa-seedling"></i> AgroMarket</a>
+            <div class="ms-auto d-flex align-items-center">
+                <a href="{% url 'view_cart' %}" class="btn btn-cart-nav me-3">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    {% if cart_count > 0 %}<span class="badge bg-danger ms-1">{{ cart_count }}</span>{% endif %}
+                </a>
+                {% if user %}
+                    <a href="{% url 'logout' %}" class="btn btn-cart-nav">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-cart-nav">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    <div class="container mt-3">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Product Detail -->
+    <div class="container">
+        <div class="product-detail-container">
+            <div class="row">
+                <!-- Product Image -->
+                <div class="col-md-6">
+                    {% if primary_image %}
+                        <img src="{{ primary_image.image_url }}" alt="{{ item.item_name }}" class="product-image-main">
+                    {% elif item.primary_image %}
+                        <img src="{{ item.primary_image }}" alt="{{ item.item_name }}" class="product-image-main">
+                    {% else %}
+                        <div class="product-image-placeholder">
+                            <i class="fas {{ item.category.icon|default:'fa-box' }}"></i>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Additional Images -->
+                    {% if images|length > 1 %}
+                        <div class="row mt-3">
+                            {% for image in images %}
+                                <div class="col-3">
+                                    <img src="{{ image.image_url }}" class="img-thumbnail" style="cursor: pointer; height: 80px; object-fit: cover;">
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Product Info -->
+                <div class="col-md-6">
+                    {% if item.discount_percentage > 0 %}
+                        <div class="discount-badge-large">
+                            <i class="fas fa-tag"></i> Save {{ item.discount_percentage|floatformat:0 }}%
+                        </div>
+                    {% endif %}
+
+                    <h1 class="product-title">{{ item.item_name }}</h1>
+
+                    <div class="seller-info">
+                        <strong><i class="fas fa-store"></i> Sold by:</strong> {{ item.seller.store_name|default:item.seller.full_name }}
+                        <br>
+                        <small class="text-muted"><i class="fas fa-map-marker-alt"></i> {{ item.seller.location }}</small>
+                    </div>
+
+                    <!-- Variants Selection -->
+                    <h5 class="mb-3">Select Size/Variant:</h5>
+                    <form method="POST" action="{% url 'add_to_cart' %}" id="addToCartForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        <input type="hidden" name="variant_id" id="selectedVariantId">
+                        
+                        <div id="variantsContainer">
+                            {% for variant in variants %}
+                                <div class="variant-selector" onclick="selectVariant('{{ variant.id }}', {{ variant.price }}, {{ variant.old_price|default:0 }}, {{ variant.quantity }}, '{{ variant.variant_name }}', '{{ item.unit.abbreviation }}')">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>{{ variant.variant_name }}</strong> ({{ item.unit.abbreviation }})
+                                            <br>
+                                            <span style="color: var(--primary-orange); font-weight: 600;">UGX {{ variant.price|floatformat:0 }}</span>
+                                            {% if variant.old_price and variant.old_price > variant.price %}
+                                                <span style="color: #999; text-decoration: line-through; font-size: 0.9rem;">UGX {{ variant.old_price|floatformat:0 }}</span>
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            {% if variant.quantity > 0 %}
+                                                <span class="stock-badge stock-in">
+                                                    <i class="fas fa-check"></i> {{ variant.quantity }} in stock
+                                                </span>
+                                            {% else %}
+                                                <span class="stock-badge stock-out">
+                                                    <i class="fas fa-times"></i> Out of stock
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Price Display -->
+                        <div class="price-section" id="priceSection" style="display: none;">
+                            <div class="d-flex align-items-center">
+                                <span class="selling-price" id="displayPrice">UGX 0</span>
+                                <span class="marked-price" id="displayOldPrice"></span>
+                            </div>
+                            <small class="text-muted" id="variantName"></small>
+                        </div>
+
+                        <!-- Quantity Control -->
+                        <div class="quantity-control" id="quantitySection" style="display: none;">
+                            <button type="button" class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                            <span class="quantity-display" id="quantityDisplay">1</span>
+                            <button type="button" class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                            <input type="hidden" name="quantity" id="quantityInput" value="1">
+                            <span class="text-muted ms-3" id="stockInfo"></span>
+                        </div>
+
+                        <!-- Add to Cart Button -->
+                        <button type="submit" class="btn-add-cart w-100" id="addToCartBtn" disabled>
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="description-section">
+                <h4 class="mb-3"><i class="fas fa-info-circle"></i> Product Description</h4>
+                <p style="line-height: 1.8; color: #555;">{{ item.description|default:"No description available for this product." }}</p>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="text-center mb-4">
+            <a href="{% url 'category_products' item.category.slug %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to {{ item.category.name }}
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedVariant = null;
+        let maxStock = 0;
+        let currentQuantity = 1;
+
+        function selectVariant(variantId, sellingPrice, markedPrice, stock, variantName, unit) {
+            // Remove active class from all variants
+            document.querySelectorAll('.variant-selector').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Add active class to selected variant
+            event.currentTarget.classList.add('active');
+            
+            // Update hidden input
+            document.getElementById('selectedVariantId').value = variantId;
+            selectedVariant = variantId;
+            maxStock = stock;
+            currentQuantity = 1;
+            
+            // Update price display
+            document.getElementById('displayPrice').textContent = 'UGX ' + sellingPrice.toLocaleString();
+            if (markedPrice > sellingPrice) {
+                document.getElementById('displayOldPrice').textContent = 'UGX ' + markedPrice.toLocaleString();
+                document.getElementById('displayOldPrice').style.display = 'inline';
+            } else {
+                document.getElementById('displayOldPrice').style.display = 'none';
+            }
+            document.getElementById('variantName').textContent = variantName + ' (' + unit + ')';
+            
+            // Show price and quantity sections
+            document.getElementById('priceSection').style.display = 'block';
+            document.getElementById('quantitySection').style.display = 'flex';
+            
+            // Update quantity display
+            document.getElementById('quantityDisplay').textContent = currentQuantity;
+            document.getElementById('quantityInput').value = currentQuantity;
+            document.getElementById('stockInfo').textContent = 'Max: ' + stock + ' available';
+            
+            // Enable/disable add to cart button
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            if (stock > 0) {
+                addToCartBtn.disabled = false;
+                addToCartBtn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+            } else {
+                addToCartBtn.disabled = true;
+                addToCartBtn.innerHTML = '<i class="fas fa-times"></i> Out of Stock';
+            }
+        }
+
+        function changeQuantity(change) {
+            const newQuantity = currentQuantity + change;
+            if (newQuantity >= 1 && newQuantity <= maxStock) {
+                currentQuantity = newQuantity;
+                document.getElementById('quantityDisplay').textContent = currentQuantity;
+                document.getElementById('quantityInput').value = currentQuantity;
+            }
+        }
+
+        // Form validation
+        document.getElementById('addToCartForm').addEventListener('submit', function(e) {
+            if (!selectedVariant) {
+                e.preventDefault();
+                alert('Please select a variant first');
+            }
+        });
+    </script>
+</body>
+</html>

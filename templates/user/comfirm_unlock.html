@@ -1,0 +1,99 @@
+{% extends 'recs/base.html'%}
+{% load static %}
+{% block page_title %}{{page_title}}{% endblock page_title %}
+{% block content %}
+{% load crispy_forms_tags %}
+<section class="content">
+    <div class="container-fluid">
+
+
+
+
+
+        <style>
+            .confirm-unlock-container {
+                max-width: 600px;
+                margin: 3rem auto;
+                padding: 2rem;
+                background-color: #ffffff;
+                border-radius: 8px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+            .confirm-unlock-header {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+            .confirm-unlock-icon {
+                font-size: 4rem;
+                color: #ffc107;
+                margin-bottom: 1rem;
+            }
+            .confirm-unlock-title {
+                color: #343a40;
+                font-weight: 600;
+            }
+            .confirm-unlock-message {
+                font-size: 1.1rem;
+                color: #6c757d;
+                margin-bottom: 2rem;
+            }
+            .confirm-unlock-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .btn-confirm {
+                background-color: #28a745;
+                border-color: #28a745;
+                color: #ffffff;
+                transition: all 0.3s ease;
+            }
+            .btn-confirm:hover {
+                background-color: #218838;
+                border-color: #1e7e34;
+                transform: translateY(-2px);
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            }
+            .btn-cancel {
+                background-color: #6c757d;
+                border-color: #6c757d;
+                color: #ffffff;
+                transition: all 0.3s ease;
+            }
+            .btn-cancel:hover {
+                background-color: #5a6268;
+                border-color: #545b62;
+                transform: translateY(-2px);
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            }
+        </style>
+        
+        
+        <div class="container">
+            <div class="confirm-unlock-container">
+                <div class="confirm-unlock-header">
+                    <i class="fas fa-unlock-alt confirm-unlock-icon"></i>
+                    <h2 class="confirm-unlock-title">Confirm Account Unlock</h2>
+                </div>
+                <div class="confirm-unlock-message">
+                    <p>Are you sure you want to unlock the account for:</p>
+                    <p class="font-weight-bold">{{ profile.full_names }}</p>
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="confirm-unlock-buttons">
+                        <button type="submit" class="btn btn-confirm btn-lg">
+                            <i class="fas fa-check mr-2"></i>Confirm Unlock
+                        </button>
+                        <a href="{% url 'locked_accounts_list' %}" class="btn btn-cancel btn-lg">
+                            <i class="fas fa-times mr-2"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+
+    </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,191 @@
+{% extends 'recs/base.html'%}
+{% block page_title %}{{page_title}}{% endblock page_title %}
+{% block content %}
+<section class="content">
+    <div>
+      <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+
+    <style>
+      .head_color{
+          background-color: rgb(11, 4, 116);
+          color: aliceblue;
+      }
+  </style>
+
+    <div>
+      
+        <table id="myTable">
+            <thead id="thead">
+              <tr>
+                <th class="head_color">Username</th>
+                <th class="head_color">Full Names</th>
+                <th class="head_color">Category</th>
+                <th class="head_color">WhatsApp No</th>
+                <th class="head_color">Address</th>
+                
+                <th class="head_color">Image</th>
+                <th class="head_color">Activity</th>
+            </tr>
+            </thead>
+            <tbody id="tbody">
+              {% for profile in profiles %}
+              <tr>
+                  <td>{{ profile.staff.username }}</td>
+                  <td>{{ profile.full_names }}</td>
+                  <td>{{ profile.get_category_display }}</td>
+                  <td>{{ profile.WhatsApp_No }}</td>
+                  <td>{{ profile.address }}</td>
+                  
+                  <td>
+                    {% if profile.image %}
+                    <img src="{{ profile.image.url }}" alt="Profile Image" width="50">
+                    {% else %}
+                    <img src="" alt="Default Profile Image" width="50">
+                    {% endif %}
+                  </td>
+                  <td>
+                    <button class="btn btn-danger" onclick="window.location.href='{% url 'user_delete' profile.staff.pk %}'">
+                      <i class="fas fa-trash-alt"></i> Delete
+                  </button>
+                  <button class="btn btn-info" onclick="window.location.href='{% url 'user_update' profile.staff.pk %}'">
+                      <i class="fas fa-edit"></i> Edit
+                  </button>
+                  </td>
+              </tr>
+          {% endfor %}
+            </tbody>
+            
+        </table>
+        <button class="btn btn-primary" id="previousButton">Previous</button>
+        <button class="btn btn-danger" id="nextButton">Next</button>
+    </div>
+    
+    <script>
+      document.getElementById('exportButton').addEventListener('click', function() {
+        /* Convert table to Excel */
+        const wb = XLSX.utils.table_to_book(table, {sheet: "Sheet JS"});
+        /* Generate XLSX file and download */
+        XLSX.writeFile(wb, 'table_data.xlsx');
+    });
+    </script>
+    
+    <script>
+    // Get the table element
+    const table = document.getElementById('myTable');
+    const tableHeader = table.querySelector('thead');
+    const tableBody = table.querySelector('tbody');
+    
+    
+    // Set the fixed number of rows to display
+    const rowsPerPage = 12;
+    
+    // Get the total number of rows in the table
+    const totalRows = table.rows.length;
+    
+    // Initialize the current page
+    let currentPage = 0;
+    
+    // Function to show the next page
+    function nextPage() {
+      currentPage++;
+      showPage();
+    }
+    
+    // Function to show the previous page
+    function previousPage() {
+      currentPage--;
+      showPage();
+    }
+    
+    // Function to show the current page
+    function showPage() {
+      // Hide all rows
+      for (let i = 1; i < totalRows; i++) {
+        table.rows[i].style.display = 'none';
+      }
+    
+      // Show the rows for the current page
+      for (let i = currentPage * rowsPerPage; i < (currentPage + 1) * rowsPerPage && i < totalRows; i++) {
+        table.rows[i].style.display = '';
+      }
+        // Show the table header
+        tableHeader.style.display = '';
+    }
+    
+    // Add event listeners to the next and previous buttons
+    document.getElementById('nextButton').addEventListener('click', nextPage);
+    document.getElementById('previousButton').addEventListener('click', previousPage);
+    
+    // Show the first page
+    showPage();
+    </script>
+    
+    
+    
+    <style>
+        /* Add your CSS styles here */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+    
+    
+
+
+
+    </div>
+</section>
+{% endblock content %}
+
+<!-- Bootstrap JS and jQuery (optional, for Bootstrap functionalities) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    $(document).ready(function(){
+        $("#toggleLabels").click(function(){
+            $(".sidebar").toggleClass("expanded");
+            $(".content").toggleClass("expanded");
+            $(".icon-label").toggle(); // Toggle visibility of labels
+        });
+    });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,77 @@
+/* main.css */
+
+/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    background-color: #fff;
+    padding: 10px;
+}
+
+/* Receipt container styling */
+.receipt-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/* Store name styling */
+.store-name {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Address styling */
+.address {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Receipt table styling */
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.receipt-table th,
+.receipt-table td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.receipt-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+/* Responsive table styling for small screens */
+@media screen and (max-width: 600px) {
+    .receipt-table {
+        font-size: 12px;
+    }
+}
+
+/* Center the print button and add margin */
+.receipt-container .btn {
+    display: block;
+    margin: 10px auto;
+}
+
+/* Print button styling */
+.btn-primary {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    background-color: #007bff;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-4">{{ profile.full_names }}</h1>
+    
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-xl font-semibold mb-4">Profile Details</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <p class="font-medium text-gray-700">Email:</p>
+                <p class="text-gray-600">{{ profile.email_address }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Phone:</p>
+                <p class="text-gray-600">{{ profile.phone_number }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Gender:</p>
+                <p class="text-gray-600">{{ profile.gender }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Date of Birth:</p>
+                <p class="text-gray-600">{{ profile.date_of_birth|date:"F d, Y" }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Region:</p>
+                <p class="text-gray-600">{{ profile.region.name }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">District:</p>
+                <p class="text-gray-600">{{ profile.district.name }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">County:</p>
+                <p class="text-gray-600">{{ profile.county.name }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Village:</p>
+                <p class="text-gray-600">{{ profile.village.name }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Polling Station:</p>
+                <p class="text-gray-600">{{ profile.polling.name }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Ethnicity:</p>
+                <p class="text-gray-600">{{ profile.ethnicity.name }}</p>
+            </div>
+            <div>
+                <p class="font-medium text-gray-700">Category:</p>
+                <p class="text-gray-600">{{ profile.category }}</p>
+            </div>
+            <div>
+                <p class="font -medium text-gray-700">Last Login:</p>
+                <p class="text-gray-600">{{ profile.last_login_date|date:"F d, Y H:i" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

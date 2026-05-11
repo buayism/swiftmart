@@ -1,0 +1,333 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} - AgroMarket</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #f68b1e;
+            --dark-orange: #e07410;
+            --light-orange: #fff4e6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-orange) 0%, #ffffff 100%);
+            padding: 2rem 0;
+            min-height: 100vh;
+        }
+        
+        .navbar-admin {
+            background: var(--primary-orange);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .nav-link-admin {
+            color: white !important;
+            font-weight: 600;
+            padding: 0.5rem 1rem !important;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link-admin:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 2px 15px rgba(246, 139, 30, 0.15);
+            border: 1px solid rgba(246, 139, 30, 0.1);
+        }
+        
+        .page-header {
+            color: var(--primary-orange);
+            font-weight: bold;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-orange);
+        }
+        
+        .page-header i {
+            margin-right: 0.8rem;
+            font-size: 1.5rem;
+        }
+        
+        .filter-buttons {
+            margin-bottom: 2rem;
+        }
+        
+        .btn-filter {
+            background: white;
+            color: var(--primary-orange);
+            border: 2px solid var(--primary-orange);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-filter:hover, .btn-filter.active {
+            background: var(--primary-orange);
+            color: white;
+        }
+        
+        .product-card {
+            background: var(--light-orange);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(246, 139, 30, 0.2);
+        }
+        
+        .product-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background: var(--primary-orange);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .product-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-inactive {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .status-pending {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .stats-summary {
+            background: var(--primary-orange);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .back-btn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .back-btn:hover {
+            background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        
+        .category-badge {
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-admin">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="{% url 'admin_dashboard' %}">
+                <i class="fas fa-seedling"></i> AgroMarket Admin
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="adminNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-admin" href="{% url 'admin_dashboard' %}">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-admin" href="{% url 'manage_categories' %}">
+                            <i class="fas fa-th-large"></i> Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-admin" href="{% url 'manage_units' %}">
+                            <i class="fas fa-balance-scale"></i> Units
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-admin" href="{% url 'landing' %}">
+                            <i class="fas fa-store"></i> View Marketplace
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle nav-link-admin" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-shield"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'user-logout' %}">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="main-content">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="page-header mb-0">
+                    <i class="fas fa-seedling"></i> {{ page_title }}
+                </h2>
+                <a href="{% url 'admin_dashboard' %}" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Statistics Summary -->
+            <div class="stats-summary">
+                <div class="row text-center">
+                    <div class="col">
+                        <h4 class="mb-0">{{ total_count }}</h4>
+                        <small>Total {{ current_filter|default:"Products" }}</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <a href="{% url 'admin_products_list' %}" class="btn btn-filter {% if current_filter == 'all' %}active{% endif %}">
+                    <i class="fas fa-seedling"></i> All Products
+                </a>
+                <a href="{% url 'admin_products_list' %}?status=active" class="btn btn-filter {% if current_filter == 'active' %}active{% endif %}">
+                    <i class="fas fa-check-circle"></i> Active
+                </a>
+                <a href="{% url 'admin_products_list' %}?status=inactive" class="btn btn-filter {% if current_filter == 'inactive' %}active{% endif %}">
+                    <i class="fas fa-times-circle"></i> Inactive
+                </a>
+            </div>
+
+            <!-- Products List -->
+            {% if products %}
+                <div class="row">
+                    {% for product in products %}
+                        <div class="col-lg-6 col-md-12">
+                            <div class="product-card">
+                                <div class="row align-items-center">
+                                    <div class="col-auto">
+                                        <div class="product-image">
+                                            <i class="fas {{ product.category.icon|default:'fa-seedling' }}"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <h6 class="mb-1 fw-bold">{{ product.item_name|truncatechars:40 }}</h6>
+                                        <p class="mb-1 text-muted">
+                                            <i class="fas fa-user"></i> {{ product.seller.full_name }}
+                                        </p>
+                                        <p class="mb-1">
+                                            <span class="category-badge">
+                                                <i class="fas {{ product.category.icon|default:'fa-tag' }}"></i>
+                                                {{ product.category.name }}
+                                            </span>
+                                        </p>
+                                        {% if product.description %}
+                                            <small class="text-muted">{{ product.description|truncatechars:80 }}</small>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-auto text-end">
+                                        <div class="product-status {% if product.is_active and not product.deleted_at %}status-active{% else %}status-inactive{% endif %}">
+                                            {% if product.is_active and not product.deleted_at %}
+                                                <i class="fas fa-check-circle"></i> Active
+                                            {% else %}
+                                                <i class="fas fa-times-circle"></i> Inactive
+                                            {% endif %}
+                                        </div>
+                                        <small class="text-muted d-block mt-1">
+                                            Added {{ product.created_at|date:"M d, Y" }}
+                                        </small>
+                                        <small class="text-muted d-block">
+                                            Code: {{ product.item_code }}
+                                        </small>
+                                        {% if product.is_featured %}
+                                            <small class="text-warning d-block">
+                                                <i class="fas fa-star"></i> Featured
+                                            </small>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-seedling text-muted" style="font-size: 5rem; opacity: 0.3;"></i>
+                    <h5 class="text-muted mt-3">No products found</h5>
+                    <p class="text-muted">No {{ current_filter }} products are currently in the system.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

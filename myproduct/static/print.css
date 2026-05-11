@@ -1,0 +1,64 @@
+/* print.css */
+
+/* Small receipt printer settings */
+@page {
+    size: 58mm 200mm; /* Adjust height as needed */
+    margin: 0; /* No margin for small printers */
+}
+
+/* General body settings for printing */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.2;
+    color: #000;
+}
+
+/* Receipt container settings for small printers */
+.receipt-container {
+    width: 100%;
+    max-width: 58mm; /* 58mm paper width */
+    margin: 0 auto;
+    padding: 2mm; /* Adjust padding as needed */
+    box-sizing: border-box;
+}
+
+/* Header and address settings */
+.store-name, .address, .date {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+/* Table settings */
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 5mm; /* Add space between elements */
+}
+
+.receipt-table th, .receipt-table td {
+    padding: 5px;
+    border: 1px solid #ccc;
+    font-size: 10px;
+}
+
+.receipt-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+/* Hide the print button when printing */
+.btn {
+    display: none;
+}
+
+/* Ensure all other elements are hidden except for the receipt container */
+body * {
+    display: none;
+}
+
+body .receipt-container {
+    display: block;
+}
